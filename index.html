@@ -817,6 +817,12 @@ function sqList(){
  <div class="sq-f" role="tablist">${[['hoje','Hoje'],['semana','Semana'],['trab','Trabalhos'],['feitas','Feitas']].map(([k,l])=>`<button role="tab" aria-selected="${f===k}" class="${f===k?'on':''}" onclick="sqFil('${k}')">${l}</button>`).join('')}</div>${body}`}
 
 /* ---- tela da missão ---- */
+/* Botão "Adicionar ao Calendário do iPhone": ESCONDIDO por enquanto (false).
+   Testado no iPhone (app pela tela inicial): "Abrir no Calendário" abre página em branco e
+   "Compartilhar arquivo" não lista o Calendário. O código continua aqui (sqICS e sqCal):
+   na próxima etapa o Cloudflare Worker serve o .ics por um link de verdade; aí é só trocar
+   pra true e fazer o sqCal abrir esse link. */
+const SQ_CAL_ON=false;
 const sqMap=a=>'https://maps.apple.com/?q='+encodeURIComponent(a);
 function sqDetail(){
  const m=S.sq.m.find(x=>x.id===SQV.id);if(!m){SQV.v='list';return sqList()}
@@ -827,7 +833,7 @@ function sqDetail(){
  ${job?`<div class="sq-money"><span class="mu">Você recebe</span><b>${brl(m.v)}</b><span class="mu">vai pro InterBucks</span></div>`:''}
  ${job&&(m.a||m.b)?`<div class="card">${m.a?`<div class="sq-pt"><i></i><div><span class="mu">Onde começa</span><br><b>${esc(m.a)}</b><br><a href="${esc(sqMap(m.a))}" target="_blank" rel="noopener">Abrir no mapa ↗</a></div></div>`:''}${m.b?`<div class="sq-pt"><i class="e"></i><div><span class="mu">Onde termina</span><br><b>${esc(m.b)}</b><br><a href="${esc(sqMap(m.b))}" target="_blank" rel="noopener">Abrir no mapa ↗</a></div></div>`:''}</div>`:''}
  ${m.ds?`<div class="card"><span class="mu">Descrição</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(m.ds)}</p></div>`:''}
- ${m.d?`<button class="g" style="width:100%;margin-top:4px" onclick="sqCal('${m.id}')">${SQ_IC.cal.replace('aria-hidden="true"','aria-hidden="true" style="vertical-align:-3px;margin-right:6px"')}Adicionar ao Calendário do iPhone</button><p class="mu" style="font-size:13px;margin:8px 2px 0">${rt?'O Calendário toca o alarme no horário do lembrete'+(m.rep!=='none'?', em todas as repetições.':'.'):'Sem lembrete ligado: entra no Calendário sem alarme.'}</p>`:''}
+ ${m.d&&SQ_CAL_ON?`<button class="g" style="width:100%;margin-top:4px" onclick="sqCal('${m.id}')">${SQ_IC.cal.replace('aria-hidden="true"','aria-hidden="true" style="vertical-align:-3px;margin-right:6px"')}Adicionar ao Calendário do iPhone</button><p class="mu" style="font-size:13px;margin:8px 2px 0">${rt?'O Calendário toca o alarme no horário do lembrete'+(m.rep!=='none'?', em todas as repetições.':'.'):'Sem lembrete ligado: entra no Calendário sem alarme.'}</p>`:''}
  </div><div class="sq-bar"><button onclick="sqAdiar('${m.id}')">Adiar</button><button class="sq-pri" onclick="sqDone('${m.id}',true)">Concluir missão</button></div>`}
 
 /* ---- desenho e navegação ---- */
