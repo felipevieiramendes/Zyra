@@ -356,7 +356,7 @@ function go(id){if(!id&&S.wt)id=S.wt.id;open=id;R();tick();window.scrollTo(0,0)}
 function nav(k){tab=k;open=(k==='t'&&S.wt)?S.wt.id:null;R();tick()}
 R();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 
 </script>
 <script>
@@ -385,17 +385,45 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
  sc.addEventListener('contextmenu',e=>e.preventDefault());
  ph.querySelectorAll('[data-app]').forEach(el=>el.addEventListener('click',()=>openApp(el.dataset.app)));
 
+ let cur='home'; // onde a pessoa está: 'home' ou a chave do app aberto
  function openApp(k){
-  last=k;try{localStorage.setItem(LK,k)}catch(e){}
+  last=k;cur=k;try{localStorage.setItem(LK,k)}catch(e){}
   ph.querySelectorAll('.zp-app').forEach(b=>b.classList.remove('pressed'));
   showPill(k,false);
   if(k==='fit'){ph.hidden=true;lock(false);R();tick();scrollTo(0,0);return} // abre os treinos
   sc.style.background=APPS[k].c;sc.style.color=APPS[k].i;
   $('zps-name').textContent=APPS[k].n;sc.hidden=false;
  }
- window.zpHome=()=>{sc.hidden=true;ph.hidden=false;lock(true);clock()};
- $('zps-back').addEventListener('click',()=>{sc.hidden=true});
+ window.zpHome=()=>{sc.hidden=true;ph.hidden=false;lock(true);clock();cur='home';if(pend)apply()};
+ $('zps-back').addEventListener('click',()=>{sc.hidden=true;cur='home';if(pend)apply()});
+
+ /* ===== Atualização automática =====
+    Ao abrir e sempre que o app volta para a tela, compara o index.html do servidor com o
+    da abertura. Se mudou, recarrega e volta para o app em que a pessoa estava.
+    Nunca recarrega no meio de algo: descanso rodando, janela aberta ou digitando.
+    Os dados ficam no localStorage e não são afetados. */
+ let base=null,pend=false,lastChk=0;
+ const busy=()=>!!(rEnd||document.querySelector('.ov')||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''));
+ function apply(){
+  if(busy()){pend=true;return}
+  try{sessionStorage.setItem('zyra.reopen',cur)}catch(e){}
+  location.reload();
+ }
+ async function check(){
+  if(Date.now()-lastChk<15000)return;lastChk=Date.now();
+  try{const r=await navigator.serviceWorker?.getRegistration();r&&r.update()}catch(e){}
+  let t=null;try{const r=await fetch('index.html',{cache:'no-cache'});if(r.ok)t=await r.text()}catch(e){}
+  if(t===null)return;            // sem internet: fica como está
+  if(base===null){base=t;return} // primeira checagem: guarda a versão atual
+  if(t!==base)apply();
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(pend)apply();else check()});
+ addEventListener('pageshow',e=>{if(e.persisted){if(pend)apply();else check()}});
 
  showPill(last,false);lock(true);clock();setInterval(clock,15000);
+ // Depois de uma atualização automática, volta para onde estava
+ let ro=null;try{ro=sessionStorage.getItem('zyra.reopen');sessionStorage.removeItem('zyra.reopen')}catch(e){}
+ if(APPS[ro])openApp(ro);
+ check();
 })();
 </script></body></html>
