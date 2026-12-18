@@ -226,6 +226,87 @@ label.sf-chk{display:flex;align-items:center;gap:12px;color:var(--tx);font-size:
 .sf-chk small{display:block;color:var(--mu);font-size:13px}
 .sf-proof{background:var(--ac);color:var(--ink);font-weight:600;border-radius:14px;padding:12px;margin-bottom:12px}
 .sf-err{color:var(--sf-c2);font-size:14px;margin-bottom:10px}
+
+/* ===== Side Quest ===== */
+:root{--sq:#7B4DFF;--sq2:#B79CFF;--sq-g:#7FE0A8;--sq-r:#FF6B5E;--sq-r2:#FF9A90}
+.zp-next{font-size:16px;font-weight:600;color:#D9CFFF;margin-top:-4px}
+#sq{display:none}body[data-app=sq] #sq{display:block}
+body[data-app=sq] #app,body[data-app=sq] #nav,body[data-app=sq] .rb{display:none!important}
+body[data-app=sq]::before{background:rgba(123,77,255,.32)}
+body[data-app=sq]::after{border-color:rgba(123,77,255,.3)}
+.sq-brand{display:flex;align-items:center;gap:7px;color:var(--sq2);font-family:var(--fh);font-weight:700;font-size:16px}
+.sq-tt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sq-plus{width:48px;height:48px;border-radius:50%;padding:0;background:var(--sq);color:#fff;font-size:28px;line-height:1;border:0;flex:none;box-shadow:0 6px 18px rgba(123,77,255,.45)}
+.sq-sub{margin:4px 0 16px}
+.sq-f{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 16px;padding:0 18px;scrollbar-width:none}.sq-f::-webkit-scrollbar{display:none}
+.sq-f button{padding:8px 16px;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.07);border-radius:999px}
+.sq-f button.on{background:var(--sq);color:#fff;border-color:transparent}
+.sq-job{display:block;width:100%;text-align:left;border-radius:22px;padding:16px 17px;margin-bottom:12px;background:linear-gradient(150deg,rgba(123,77,255,.4),rgba(123,77,255,.12));border:1.5px solid rgba(123,77,255,.75);font-weight:400}
+.sq-job:active{transform:scale(.98)}
+.sq-job.late{border-color:var(--sq-r);background:linear-gradient(150deg,rgba(255,107,94,.26),rgba(123,77,255,.1))}
+.sq-jt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+.sq-tag{background:#FFD21F;color:#1B1A1F;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 8px;border-radius:999px}
+.sq-tag.t{background:rgba(183,156,255,.2);color:var(--sq2)}
+.sq-val{margin-left:auto;color:var(--sq-g);font-family:var(--fh);font-weight:700;font-size:20px;white-space:nowrap}
+.sq-job>b{display:block;font-family:var(--fh);font-size:20px;margin:8px 0 2px}
+.sq-route{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mu);margin-top:6px;flex-wrap:wrap}
+.sq-route i{width:8px;height:8px;border-radius:50%;background:#FFD21F;display:inline-block}.sq-route i.e{background:var(--sq-g);border-radius:2px}
+.sq-list{padding:4px 17px}
+.sq-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.sq-row:last-child{border-bottom:0}
+.sq-ck{width:30px;height:30px;flex:none;padding:0;border-radius:9px;border:2px solid var(--sq);background:transparent;display:grid;place-items:center;color:#fff}
+.sq-row.done .sq-ck{background:var(--sq)}.sq-row.late .sq-ck{border-color:var(--sq-r)}
+.sq-rb{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;border-radius:0;font-weight:400}.sq-rb:active{transform:none}
+.sq-rb b{display:block;font-size:16px;font-weight:600}.sq-rb .mu{font-size:14px}
+.sq-row.done .sq-rb b{text-decoration:line-through;color:var(--mu)}
+.sq-row .sq-val{font-size:15px}
+.sq-bell{color:var(--sq2);flex:none;display:grid}
+.sq-late{color:var(--sq-r2)!important}
+.sq-tom{border:1.5px dashed rgba(183,156,255,.35);border-radius:20px;padding:12px 16px;margin-top:16px}
+.sq-tom h4{margin:0 0 4px;font-size:12px;letter-spacing:.12em;color:var(--sq2)}
+.sq-tom div{padding:6px 0;color:var(--mu);display:flex;justify-content:space-between;gap:10px}
+.sq-day{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sq2);margin:18px 0 8px;font-weight:700}
+.sq-dt{padding-bottom:100px}
+.sq-dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sq-dt h1{margin:12px 0 8px;font-size:32px;line-height:1.1}
+.sq-meta{display:flex;flex-direction:column;gap:6px;color:var(--mu);margin-bottom:16px}.sq-meta span{display:flex;align-items:center;gap:8px}
+.sq-money{background:rgba(127,224,168,.12);border:1px solid rgba(127,224,168,.35);border-radius:20px;padding:16px 17px;margin-bottom:14px}
+.sq-money b{display:block;color:var(--sq-g);font-family:var(--fh);font-size:30px}
+.sq-pt{display:flex;gap:12px;align-items:flex-start;padding:4px 0}
+.sq-pt+.sq-pt{margin-top:12px}
+.sq-pt>i{width:12px;height:12px;border-radius:50%;background:#FFD21F;margin-top:5px;flex:none}.sq-pt>i.e{background:var(--sq-g);border-radius:3px}
+.sq-pt a{display:inline-block;margin-top:6px;color:var(--sq2);font-weight:600;text-decoration:none;font-size:14px}
+.sq-bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;z-index:5;padding:26px max(12px,calc((100% - 444px)/2)) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#15122B 62%,rgba(21,18,43,0))}
+.sq-bar button{flex:1;padding:15px 0;border-radius:18px;font-weight:700;background:rgba(34,29,64,.96)}
+.sq-bar .sq-pri,.sq-pri{background:var(--sq);color:#fff;border-color:transparent}
+.sq-ov{align-items:stretch}
+.sq-form{background:#1C1838;width:100%;max-width:480px;height:100%;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.sq-fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.sq-fh h3{font-size:18px}
+.sq-fh button{padding:8px 14px}
+.sq-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:rgba(255,255,255,.06);border-radius:14px;padding:4px;margin-bottom:14px}
+.sq-seg button{border:0;border-radius:11px;padding:9px 0;font-size:14px;background:none;color:var(--mu)}
+.sq-seg button[aria-pressed=true]{background:var(--sq);color:#fff}
+.sq-form label{margin-bottom:12px}
+.sq-form select,.sq-form textarea{width:100%;margin-top:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;color:var(--tx);font:inherit;font-size:16px;padding:11px 12px}
+.sq-form textarea{min-height:90px;resize:vertical}
+.sq-form input:focus,.sq-form select:focus,.sq-form textarea:focus{border-color:var(--sq);box-shadow:0 0 0 3px rgba(123,77,255,.25);outline:none}
+.sq-2{display:flex;gap:10px}.sq-2 label{flex:1}
+.sq-lb{display:block;color:var(--mu);font-size:14px;margin-bottom:6px}
+.sq-wd{display:flex;gap:6px;margin:-6px 0 14px}.sq-wd button{flex:1;padding:9px 0;font-size:13px;border-radius:12px;background:rgba(255,255,255,.07)}
+.sq-wd button[aria-pressed=true]{background:var(--sq);color:#fff;border-color:transparent}
+label.sq-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--tx);font-size:16px;background:rgba(255,255,255,.05);border-radius:14px;padding:12px}
+.sq-sw input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--sq)}
+.sq-form[data-k=task] .sq-jobf,.sq-form [hidden]{display:none!important}
+.sq-sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sq2);font-weight:700;margin:18px 0 10px}
+.sq-menu button{display:block;width:100%;margin-top:8px;padding:14px;text-align:left}
+.sq-win{position:fixed;inset:0;z-index:70;background:rgba(8,6,20,.95);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;text-align:center;color:#fff;overflow:hidden}
+.sq-band{width:calc(100% + 48px);background:var(--sq);padding:22px 16px;box-shadow:0 0 70px rgba(123,77,255,.65)}
+.sq-band b{display:block;font-family:var(--fh);font-size:40px;line-height:1;color:#FFD21F;letter-spacing:.03em;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.sq-band span{display:block;margin-top:10px;font-size:18px;font-weight:600}
+.sq-gain b{display:block;color:var(--sq-g);font-family:var(--fh);font-size:34px}.sq-gain span{color:var(--mu);font-size:14px}
+.sq-wst{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:400px}
+.sq-wst div{background:rgba(255,255,255,.07);border-radius:18px;padding:14px}.sq-wst b{display:block;font-family:var(--fh);font-size:24px}
+.sq-win .sq-pri{padding:14px 26px;border-radius:999px}
+@media (prefers-reduced-motion:no-preference){.sq-win{animation:f .2s}.sq-band{animation:sqIn .5s cubic-bezier(.2,.9,.3,1.25)}@keyframes sqIn{from{transform:scaleY(0) scaleX(1.3);opacity:0}}}
 </style></head><body>
 <!-- ===== Zyra Phone: tela inicial ===== -->
 <div class="zp" id="zp">
@@ -241,12 +322,13 @@ label.sf-chk{display:flex;align-items:center;gap:12px;color:var(--tx);font-size:
     <span class="zp-dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="14" height="18" rx="2.5" fill="#fff"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4" stroke="#fff" stroke-width="2"/><path d="M9.5 9l1.3 1.3 2.4-2.6M14.6 8.8h2.4M9.5 14.5l1.3 1.3 2.4-2.6M14.6 14.3h2.4" stroke="#7B4DFF" stroke-width="1.8"/></svg></span>
     <span class="zp-title">Side Quest</span>
    </span>
-   <span class="zp-sub">3 missões pendentes</span>
+   <span class="zp-sub" id="zp-sq">Nenhuma missão pendente</span>
+   <span class="zp-next" id="zp-sqn" hidden></span>
   </button>
   <div class="zp-grid">
    <button class="zp-app" data-app="bank" aria-label="InterBucks" style="background:var(--zp-bank)"><svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round"><g transform="translate(1.6 0)"><g fill="#fff" stroke="none"><rect x="3.2" y="6.6" width="5.4" height="1.7"/><rect x="5.6" y="9.1" width="3" height="1.1" opacity=".8"/><rect x="1.4" y="11.7" width="6.8" height="1.9"/><rect x="4.2" y="15" width="4.2" height="1.3" opacity=".85"/><rect x="2.4" y="17.3" width="5.8" height="1.4" opacity=".65"/><rect x="1.2" y="8.9" width="1.3" height="1.3" opacity=".7"/><rect x="-.4" y="14.8" width="1.3" height="1.3" opacity=".55"/><rect x="2.2" y="4.4" width="1.1" height="1.1" opacity=".5"/></g><g stroke="#FFE1B8" stroke-width="3.2" opacity=".75" transform="translate(-1.4 0)"><path d="M16 8.2c-.7-1.4-2.2-2.2-4-2.2-2.3 0-4 1.1-4 2.9 0 4 8.2 2 8.2 6 0 1.8-1.8 3-4.2 3-2 0-3.6-.9-4.3-2.4"/></g><g stroke="#fff" stroke-width="3.2"><path d="M16 8.2c-.7-1.4-2.2-2.2-4-2.2-2.3 0-4 1.1-4 2.9 0 4 8.2 2 8.2 6 0 1.8-1.8 3-4.2 3-2 0-3.6-.9-4.3-2.4"/><path d="M12 3.5v17" stroke-width="2.4"/></g></g></svg></button>
    <button class="zp-app" data-app="fit" aria-label="Smart Fat" style="background:var(--zp-fit)"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="#1B1A1F" style="transform:rotate(-30deg)"><rect x="5" y="10.9" width="14" height="2.2" rx="1.1"/><rect x="1.6" y="8.4" width="2.8" height="7.2" rx="1.3"/><rect x="19.6" y="8.4" width="2.8" height="7.2" rx="1.3"/><rect x="4.6" y="5.6" width="3.8" height="12.8" rx="1.9"/><rect x="15.6" y="5.6" width="3.8" height="12.8" rx="1.9"/><rect x="5.5" y="7" width="1" height="4" rx=".5" fill="#FFD21F" opacity=".7"/><rect x="16.5" y="7" width="1" height="4" rx=".5" fill="#FFD21F" opacity=".7"/></svg></button>
-   <button class="zp-app" data-app="quest" aria-label="Side Quest" style="background:var(--zp-quest)"><span class="zp-badge" aria-hidden="true"></span><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="14" height="18" rx="2.5" fill="#fff"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4" stroke="#fff" stroke-width="2"/><path d="M9.5 8.6l1.2 1.2 2.2-2.4M14.4 8.4h2.6M9.5 13.4l1.2 1.2 2.2-2.4M14.4 13.2h2.6M9.6 17.4h7.4" stroke="#7B4DFF" stroke-width="1.7"/></svg></button>
+   <button class="zp-app" data-app="quest" aria-label="Side Quest" style="background:var(--zp-quest)"><span class="zp-badge" id="zp-badge" aria-hidden="true" hidden></span><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="14" height="18" rx="2.5" fill="#fff"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4" stroke="#fff" stroke-width="2"/><path d="M9.5 8.6l1.2 1.2 2.2-2.4M14.4 8.4h2.6M9.5 13.4l1.2 1.2 2.2-2.4M14.4 13.2h2.6M9.6 17.4h7.4" stroke="#7B4DFF" stroke-width="1.7"/></svg></button>
    <button class="zp-app" data-app="set" aria-label="Configurações" style="background:var(--zp-set)"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><g><rect x="10.2" y="2.2" width="3.6" height="5" rx="1"/><rect x="10.2" y="2.2" width="3.6" height="5" rx="1" transform="rotate(45 12 12)"/><rect x="10.2" y="2.2" width="3.6" height="5" rx="1" transform="rotate(90 12 12)"/><rect x="10.2" y="2.2" width="3.6" height="5" rx="1" transform="rotate(135 12 12)"/><rect x="10.2" y="2.2" width="3.6" height="5" rx="1" transform="rotate(180 12 12)"/><rect x="10.2" y="2.2" width="3.6" height="5" rx="1" transform="rotate(225 12 12)"/><rect x="10.2" y="2.2" width="3.6" height="5" rx="1" transform="rotate(270 12 12)"/><rect x="10.2" y="2.2" width="3.6" height="5" rx="1" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3" fill="#8A8F9C"/></svg></button>
   </div>
   <div class="zp-pillw"><span class="zp-pill" id="zp-pill">Side Quest</span></div>
@@ -257,13 +339,15 @@ label.sf-chk{display:flex;align-items:center;gap:12px;color:var(--tx);font-size:
  <button class="zp-back" id="zps-back">‹ Início</button>
  <div class="zps-c"><div class="zps-name" id="zps-name"></div><div class="zps-wip">Em construção</div></div>
 </div>
+<!-- ===== Side Quest (missões) ===== -->
+<div id="sq"></div>
 <!-- ===== Smart Fat (app de treinos) ===== -->
 <div id="app"></div>
 <nav class="tabs" id="nav"></nav>
 <script>
 /* Segurança: na primeira vez que esta versão abre, guarda uma cópia completa dos dados
    antes de qualquer outra coisa rodar. Se algo der errado, dá pra restaurar daqui. */
-try{const k='meutreino.v1',b=k+'.antes-smartfat';if(!localStorage.getItem(b)){const v=localStorage.getItem(k);if(v)localStorage.setItem(b,v)}}catch(e){}
+try{const k='meutreino.v1',v=localStorage.getItem(k);if(v)['antes-smartfat','antes-sidequest'].forEach(n=>{if(!localStorage.getItem(k+'.'+n))localStorage.setItem(k+'.'+n,v)})}catch(e){}
 </script>
 <script>
 const K='meutreino.v1',uid=()=>Math.random().toString(36).slice(2,9),
@@ -622,7 +706,7 @@ function sfCd(id){
 /* ---- desenho da tela (substitui o R antigo) ---- */
 R=function(){
  if(S.wt&&!S.w.some(x=>x.id===S.wt.id))S.wt=null;
- const zp=document.getElementById('zp');if(!zp||zp.hidden)sfEval();
+ const zp=document.getElementById('zp');if((!zp||zp.hidden)&&document.body.dataset.app!=='sq')sfEval();
  if(open&&!W())open=null;
  document.body.dataset.tab=open?'w':tab;
  const views={s:sfStatus,nv:sfRules,t:home,c:sfCardio,a:water,p:weight};
@@ -634,6 +718,242 @@ nav=function(k){tab=k;open=null;R();tick();scrollTo(0,0)};
 // Ao abrir o Smart Fat pela tela inicial: com treino em andamento vai direto pra ele
 window.sfEnter=()=>{if(S.wt){tab='t';open=S.wt.id}};
 tab='s';open=null;R();
+</script>
+<script>
+/* ===== Side Quest: missões =====
+   Dados (campos NOVOS em meutreino.v1, nada antigo muda):
+   sq.m: missões pendentes. Cada uma:
+     {id, k:'task'|'job', n:nome, d:'AAAA-MM-DD' ou '' (prazo da ocorrência atual), t:'HH:MM' ou '',
+      rep:'none'|'day'|'week', wd:[0-6] (0=domingo), rem:{on, q:'0'|'15'|'30'|'60'|'x', x:'HH:MM'},
+      ds:descrição, v:valor R$, cli:cliente, a:onde começa, b:onde termina, c:criada em}
+   sq.h: histórico de conclusões {id, mid, at:'AAAA-MM-DDTHH:MM', d:ocorrência, m:cópia da missão, ib:id do recebimento}
+   ib: recebimentos pro InterBucks {id, d, at, v, desc, cli, src:'sq', mid}
+   Lembrete calculado em formato claro (sqRemAt -> 'AAAA-MM-DDTHH:MM'), pronto pra Web Push numa etapa futura. */
+function sqNorm(){const q=S.sq&&typeof S.sq==='object'?S.sq:{};S.sq={m:Array.isArray(q.m)?q.m:[],h:Array.isArray(q.h)?q.h:[]};S.ib=Array.isArray(S.ib)?S.ib:[]}
+sqNorm();
+const _sqNorm0=norm;norm=function(){_sqNorm0();sqNorm()}; // restaurar backup antigo também ganha sq e ib
+
+/* ---- datas e textos ---- */
+const SQ_WD=['dom','seg','ter','qua','qui','sex','sáb'],SQ_WDL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],
+ sqP=n=>String(n).padStart(2,'0'),
+ sqHM=()=>{const n=new Date();return sqP(n.getHours())+':'+sqP(n.getMinutes())},
+ sqNow=()=>today()+'T'+sqHM(),
+ sqDow=d=>sfD(d).getDay(),
+ sqMove=(d,t,min)=>{const[y,m,dd]=d.split('-').map(Number),[h,mi]=t.split(':').map(Number),x=new Date(y,m-1,dd,h,mi+min);return[sfK(x),sqP(x.getHours())+':'+sqP(x.getMinutes())]},
+ brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+ sqDay=d=>{const a=sfAgo(d);return a===0?'Hoje':a===-1?'Amanhã':a===1?'Ontem':SQ_WD[sqDow(d)]+', '+d.slice(8)+'/'+d.slice(5,7)},
+ sqRep=m=>m.rep==='day'?'Todo dia':m.rep==='week'?'Toda semana'+(m.wd&&m.wd.length?' ('+m.wd.slice().sort().map(i=>SQ_WD[i]).join(', ')+')':''):'',
+ sqWhen=m=>[m.d?sqDay(m.d):'Sem prazo',m.t,sqRep(m)].filter(Boolean).join(' · '),
+ sqLate=m=>!!m.d&&(m.d<today()||(m.d===today()&&!!m.t&&m.t<sqHM())),
+ sqOrd=(a,b)=>(sqLate(b)-sqLate(a))||((a.d||'9999')<(b.d||'9999')?-1:(a.d||'9999')>(b.d||'9999')?1:0)||((a.t||'99')<(b.t||'99')?-1:(a.t||'99')>(b.t||'99')?1:0);
+// Quando o lembrete toca, em formato claro 'AAAA-MM-DDTHH:MM' (ou null)
+function sqRemAt(m){const r=m.rem;if(!r||!r.on||!m.d)return null;if(r.q==='x')return r.x?m.d+'T'+r.x:null;if(!m.t)return null;const[d,t]=sqMove(m.d,m.t,-(+r.q||0));return d+'T'+t}
+const sqRemTxt=m=>{const at=sqRemAt(m);if(!at)return '';const q=m.rem.q;return (q==='x'?'Às '+at.slice(11):q==='0'?'Na hora':q==='60'?'1 h antes':q+' min antes')+' · '+sqDay(at.slice(0,10))+' '+at.slice(11)};
+// Próxima data de uma missão repetida, depois de "from"
+function sqNext(m,from){if(m.rep==='day')return sfAdd(from,1);const wd=m.wd&&m.wd.length?m.wd:[sqDow(m.d||from)];for(let i=1;i<=7;i++){const x=sfAdd(from,i);if(wd.includes(sqDow(x)))return x}return sfAdd(from,7)}
+
+/* ---- listas ---- */
+const sqToday=()=>S.sq.m.filter(m=>!m.d||m.d<=today()).sort(sqOrd),       // atrasadas + hoje + sem prazo
+ sqDoneToday=()=>S.sq.h.filter(h=>h.at.slice(0,10)===today()),
+ sqGainToday=()=>S.ib.filter(r=>r.d===today()).reduce((a,r)=>a+(+r.v||0),0);
+
+/* ---- ícones ---- */
+const SQ_IC={
+ book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="14" height="18" rx="2.5" fill="#B79CFF"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4" stroke="#B79CFF" stroke-width="2"/><path d="M9.5 9l1.3 1.3 2.4-2.6M14.6 8.8h2.4M9.5 14.5l1.3 1.3 2.4-2.6M14.6 14.3h2.4" stroke="#15122B" stroke-width="1.8"/></svg>',
+ bell:sfSv('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',18),
+ cal:sfSv('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',18),
+ ck:sfSv('<path d="M5 12.5l4.5 4.5L19 7.5"/>',18,'#fff')};
+
+/* ---- estado da tela ---- */
+let SQV={v:'list',f:'hoje',id:null};
+const sqHead=()=>`<div class="sf-hd"><button class="sf-ini" onclick="zpHome()">‹ Início</button><span class="sq-brand">${SQ_IC.book}Side Quest</span></div>`;
+const sqJobCard=m=>`<button class="sq-job ${sqLate(m)?'late':''}" onclick="sqOpen('${m.id}')"><span class="sq-jt"><span class="sq-tag">TRABALHO</span><span class="${sqLate(m)?'sq-late':''}">${sqLate(m)?'Atrasada · ':''}${esc(sqWhen(m))}</span>${m.rem&&m.rem.on?`<span class="sq-bell" aria-label="Com lembrete">${SQ_IC.bell}</span>`:''}${+m.v?`<span class="sq-val">${brl(m.v)}</span>`:''}</span>
+ <b>${esc(m.n)}</b>${m.cli?`<span class="mu">${esc(m.cli)}</span>`:''}${m.a||m.b?`<span class="sq-route">${m.a?`<i></i>${esc(m.a)}`:''}${m.a&&m.b?' → ':''}${m.b?`<i class="e"></i>${esc(m.b)}`:''}</span>`:''}</button>`;
+const sqTaskRow=m=>`<div class="sq-row ${sqLate(m)?'late':''}"><button class="sq-ck" onclick="sqDone('${m.id}',false)" aria-label="Concluir ${esc(m.n)}"></button><button class="sq-rb" onclick="sqOpen('${m.id}')"><b>${esc(m.n)}</b><span class="mu ${sqLate(m)?'sq-late':''}">${sqLate(m)?'Atrasada · ':''}${esc(sqWhen(m))}</span></button>${m.rem&&m.rem.on?`<span class="sq-bell" aria-label="Com lembrete">${SQ_IC.bell}</span>`:''}</div>`;
+const sqDoneRow=(h,undo)=>`<div class="sq-row done">${undo?`<button class="sq-ck" onclick="sqUndo('${h.id}')" aria-label="Desfazer ${esc(h.m.n)}">${SQ_IC.ck}</button>`:`<span class="sq-ck" aria-hidden="true">${SQ_IC.ck}</span>`}<div class="sq-rb"><b>${esc(h.m.n)}</b><span class="mu">Feita ${undo?'':sqDay(h.at.slice(0,10)).toLowerCase()+' '}às ${h.at.slice(11)}</span></div>${h.m.k==='job'&&+h.m.v?`<span class="sq-val">+${brl(h.m.v)}</span>`:''}</div>`;
+// Missões de um grupo: trabalhos em cartão de destaque, tarefas em lista
+const sqGroup=(ms,done)=>{const j=ms.filter(m=>m.k==='job'),t=ms.filter(m=>m.k!=='job');return j.map(sqJobCard).join('')+(t.length||(done&&done.length)?`<div class="card sq-list">${t.map(sqTaskRow).join('')}${(done||[]).map(h=>sqDoneRow(h,true)).join('')}</div>`:'')};
+
+/* ---- tela Missões ---- */
+function sqList(){
+ const hoje=sqToday(),money=hoje.filter(m=>m.k==='job').reduce((a,m)=>a+(+m.v||0),0),f=SQV.f;
+ const sub=`Hoje · ${hoje.length} pendente${hoje.length===1?'':'s'}${money?' · '+brl(money)+' em jogo':''}`;
+ let body='';
+ if(f==='hoje'){const done=sqDoneToday(),tom=S.sq.m.filter(m=>m.d===sfAdd(today(),1)).sort(sqOrd);
+  body=(hoje.length||done.length?sqGroup(hoje,done):'<div class="card mu">Nada pendente pra hoje. Toque no + pra criar uma missão.</div>')+
+   (tom.length?`<div class="sq-tom"><h4>AMANHÃ</h4>${tom.map(m=>`<div><span>${esc(m.n)}</span><span>${[m.t,m.k==='job'&&+m.v?brl(m.v):''].filter(Boolean).join(' · ')}</span></div>`).join('')}</div>`:'')}
+ else if(f==='semana'){const days=[...Array(7)].map((_,i)=>sfAdd(today(),i));
+  body=days.map((d,i)=>{const ms=S.sq.m.filter(m=>i===0?(m.d&&m.d<=d):m.d===d).sort(sqOrd);return ms.length?`<div class="sq-day">${i===0?'Hoje':i===1?'Amanhã':SQ_WDL[sqDow(d)]+', '+d.slice(8)+'/'+d.slice(5,7)}</div>${sqGroup(ms)}`:''}).join('');
+  const sp=S.sq.m.filter(m=>!m.d);if(sp.length)body+=`<div class="sq-day">Sem prazo</div>${sqGroup(sp)}`;
+  if(!body)body='<div class="card mu">Nenhuma missão nos próximos 7 dias.</div>'}
+ else if(f==='trab'){const js=S.sq.m.filter(m=>m.k==='job').sort(sqOrd),tot=js.reduce((a,m)=>a+(+m.v||0),0);
+  body=js.length?`<p class="mu" style="margin:0 0 12px">${js.length} trabalho${js.length===1?'':'s'} pendente${js.length===1?'':'s'} · ${brl(tot)} a receber</p>${js.map(sqJobCard).join('')}`:'<div class="card mu">Nenhum trabalho pendente. Crie um com + e escolha "Trabalho".</div>'}
+ else{const hs=S.sq.h.slice().sort((a,b)=>a.at<b.at?1:-1).slice(0,80);
+  body=hs.length?`<div class="card sq-list">${hs.map(h=>sqDoneRow(h,false)).join('')}</div>`:'<div class="card mu">Missões concluídas aparecem aqui.</div>'}
+ return `<div class="sq-tt"><h1>Missões</h1><button class="sq-plus" onclick="sqForm()" aria-label="Nova missão">+</button></div><p class="mu sq-sub">${sub}</p>
+ <div class="sq-f" role="tablist">${[['hoje','Hoje'],['semana','Semana'],['trab','Trabalhos'],['feitas','Feitas']].map(([k,l])=>`<button role="tab" aria-selected="${f===k}" class="${f===k?'on':''}" onclick="sqFil('${k}')">${l}</button>`).join('')}</div>${body}`}
+
+/* ---- tela da missão ---- */
+const sqMap=a=>'https://maps.apple.com/?q='+encodeURIComponent(a);
+function sqDetail(){
+ const m=S.sq.m.find(x=>x.id===SQV.id);if(!m){SQV.v='list';return sqList()}
+ const rt=sqRemTxt(m),job=m.k==='job';
+ return `<div class="sq-dt"><div class="sq-dh"><button class="sf-ini" onclick="sqBack()">‹ Missões</button><button class="ic" onclick="sqMenu('${m.id}')" aria-label="Opções da missão">⋯</button></div>
+ <span class="sq-tag ${job?'':'t'}">${job?'TRABALHO':'TAREFA'}</span><h1>${esc(m.n)}</h1>
+ <div class="sq-meta"><span class="${sqLate(m)?'sq-late':''}">${SQ_IC.cal}${sqLate(m)?'Atrasada · ':''}${esc(sqWhen(m))}</span>${rt?`<span>${SQ_IC.bell}Lembrete: ${rt}</span>`:''}${m.cli?`<span>Cliente: ${esc(m.cli)}</span>`:''}</div>
+ ${job?`<div class="sq-money"><span class="mu">Você recebe</span><b>${brl(m.v)}</b><span class="mu">vai pro InterBucks</span></div>`:''}
+ ${job&&(m.a||m.b)?`<div class="card">${m.a?`<div class="sq-pt"><i></i><div><span class="mu">Onde começa</span><br><b>${esc(m.a)}</b><br><a href="${esc(sqMap(m.a))}" target="_blank" rel="noopener">Abrir no mapa ↗</a></div></div>`:''}${m.b?`<div class="sq-pt"><i class="e"></i><div><span class="mu">Onde termina</span><br><b>${esc(m.b)}</b><br><a href="${esc(sqMap(m.b))}" target="_blank" rel="noopener">Abrir no mapa ↗</a></div></div>`:''}</div>`:''}
+ ${m.ds?`<div class="card"><span class="mu">Descrição</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(m.ds)}</p></div>`:''}
+ ${m.d?`<button class="g" style="width:100%;margin-top:4px" onclick="sqCal('${m.id}')">${SQ_IC.cal.replace('aria-hidden="true"','aria-hidden="true" style="vertical-align:-3px;margin-right:6px"')}Adicionar ao Calendário do iPhone</button><p class="mu" style="font-size:13px;margin:8px 2px 0">${rt?'O Calendário toca o alarme no horário do lembrete'+(m.rep!=='none'?', em todas as repetições.':'.'):'Sem lembrete ligado: entra no Calendário sem alarme.'}</p>`:''}
+ </div><div class="sq-bar"><button onclick="sqAdiar('${m.id}')">Adiar</button><button class="sq-pri" onclick="sqDone('${m.id}',true)">Concluir missão</button></div>`}
+
+/* ---- desenho e navegação ---- */
+function sqR(){const el=document.getElementById('sq');if(el)el.innerHTML=sqHead()+(SQV.v==='m'?sqDetail():sqList());sqPhone()}
+function sqFil(f){SQV.f=f;sqR();scrollTo(0,0)}
+function sqOpen(id){SQV={...SQV,v:'m',id};sqR();scrollTo(0,0)}
+function sqBack(){SQV.v='list';sqR();scrollTo(0,0)}
+window.sqEnter=()=>{document.body.dataset.app='sq';SQV.v='list';sqR()};
+
+/* ---- concluir, desfazer, adiar, excluir ---- */
+function sqDone(id,full){
+ const m=S.sq.m.find(x=>x.id===id);if(!m)return;
+ const at=sqNow(),copy=JSON.parse(JSON.stringify(m));let ibId=null;
+ if(m.k==='job'&&+m.v>0){ibId=uid();S.ib.push({id:ibId,d:today(),at,v:+m.v,desc:m.n,cli:m.cli||'',src:'sq',mid:m.id})}
+ S.sq.h.push({id:uid(),mid:m.id,at,d:m.d||'',m:copy,ib:ibId});
+ if(m.rep&&m.rep!=='none')m.d=sqNext(m,m.d&&m.d>today()?m.d:today()); // repetida: pula pro próximo dia certo
+ else S.sq.m=S.sq.m.filter(x=>x!==m);
+ save();SQV.v='list';sqR();
+ if(full||m.k==='job')sqWin(copy);
+}
+function sqUndo(hid){
+ const h=S.sq.h.find(x=>x.id===hid);if(!h)return;
+ S.sq.h=S.sq.h.filter(x=>x!==h);if(h.ib)S.ib=S.ib.filter(r=>r.id!==h.ib);
+ const m=S.sq.m.find(x=>x.id===h.mid);if(m)m.d=h.d;else S.sq.m.push(h.m);
+ save();sqR();
+}
+function sqSheet(html){const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="sh sq-menu" role="dialog">${html}<button class="g" data-x>Cancelar</button></div>`;d.onclick=e=>{if(e.target===d||e.target.hasAttribute('data-x'))d.remove()};document.body.appendChild(d);return d}
+function sqAdiar(id){
+ const m=S.sq.m.find(x=>x.id===id);if(!m)return;
+ const d=sqSheet(`<h3>Adiar missão</h3><button class="g" id="sq_l">Mais tarde <span class="mu">(+1 hora)</span></button><button class="g" id="sq_t">Amanhã${m.t?' <span class="mu">às '+m.t+'</span>':''}</button>`);
+ d.querySelector('#sq_l').onclick=()=>{const base=m.d&&m.t&&(m.d+'T'+m.t)>sqNow()?[m.d,m.t]:[today(),sqHM()];[m.d,m.t]=sqMove(base[0],base[1],60);save();d.remove();sqR()};
+ d.querySelector('#sq_t').onclick=()=>{m.d=sfAdd(m.d&&m.d>today()?m.d:today(),1);save();d.remove();sqR()};
+}
+function sqMenu(id){
+ const m=S.sq.m.find(x=>x.id===id);if(!m)return;
+ const d=sqSheet(`<h3>${esc(m.n)}</h3><button class="g" id="sq_e">Editar missão</button><button class="g dn" id="sq_x">Excluir missão</button>`);
+ d.querySelector('#sq_e').onclick=()=>{d.remove();sqForm(id)};
+ d.querySelector('#sq_x').onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}S.sq.m=S.sq.m.filter(x=>x!==m);save();d.remove();SQV.v='list';sqR()};
+}
+
+/* ---- MISSÃO CONCLUÍDA (momento GTA) ---- */
+function sqWin(m){
+ const done=sqDoneToday().length,tot=done+sqToday().filter(x=>x.d).length,gain=sqGainToday(),job=m.k==='job'&&+m.v>0;
+ const w=document.createElement('div');w.className='sq-win';w.setAttribute('role','alertdialog');w.setAttribute('aria-label','Missão concluída');
+ w.innerHTML=`<div class="sq-band"><b>MISSÃO CONCLUÍDA</b><span>${esc(m.n)}</span></div>
+ ${job?`<div class="sq-gain"><b>+ ${brl(m.v)}</b><span>lançado como recebimento no InterBucks</span></div>`:''}
+ <div class="sq-wst"><div><b>${done} de ${Math.max(tot,done)}</b><span class="mu">missões hoje</span></div><div><b>${brl(gain)}</b><span class="mu">ganho no dia</span></div></div>
+ <button class="sq-pri">Voltar às missões</button>`;
+ const close=()=>{clearTimeout(w._t);w.remove()};w.onclick=close;w._t=setTimeout(close,2500);
+ document.body.appendChild(w);w.querySelector('button').focus({preventScroll:true});
+ try{chime();navigator.vibrate&&navigator.vibrate([80,40,160])}catch(e){}
+}
+
+/* ---- Nova missão / editar ---- */
+function sqForm(id){
+ const ed=id?S.sq.m.find(x=>x.id===id):null;if(id&&!ed)return;
+ const m=ed?JSON.parse(JSON.stringify(ed)):{k:'task',n:'',d:'',t:'',rep:'none',wd:[],rem:{on:false,q:'15',x:''},ds:'',v:'',cli:'',a:'',b:''};
+ m.rem=m.rem||{on:false,q:'15',x:''};m.wd=m.wd||[];
+ const d=document.createElement('div');d.className='ov sq-ov';
+ d.innerHTML=`<div class="sq-form" data-k="${m.k}" role="dialog" aria-label="${ed?'Editar missão':'Nova missão'}">
+ <div class="sq-fh"><button class="g" id="sf_no">Cancelar</button><h3>${ed?'Editar missão':'Nova missão'}</h3><button class="sq-pri" id="sf_ok">Salvar</button></div>
+ <div class="sq-seg" id="sf_k">${[['task','Tarefa'],['job','Trabalho']].map(([k,l])=>`<button type="button" data-kind="${k}" aria-pressed="${m.k===k}">${l}</button>`).join('')}</div>
+ <div class="sf-err" id="sf_er" role="alert" hidden></div>
+ <label>Nome<input id="sf_n" value="${esc(m.n)}" placeholder="Ex.: Lavar a louça"></label>
+ <div class="sq-jobf"><div class="sq-2"><label>Valor a receber (R$)<input id="sf_v" inputmode="decimal" value="${m.v!==''&&m.v!=null?fmt(m.v):''}" placeholder="0,00"></label><label>Cliente (opcional)<input id="sf_c" value="${esc(m.cli)}"></label></div></div>
+ <div class="sq-sec">Prazo</div>
+ <div class="sq-2"><label>Data<input id="sf_d" type="date" value="${m.d}"></label><label>Hora<input id="sf_t" type="time" value="${m.t}"></label></div>
+ <span class="sq-lb">Repetir</span><div class="sq-seg" id="sf_r">${[['none','Não'],['day','Todo dia'],['week','Toda semana']].map(([k,l])=>`<button type="button" data-r="${k}" aria-pressed="${m.rep===k}">${l}</button>`).join('')}</div>
+ <div class="sq-wd" id="sf_wd" ${m.rep==='week'?'':'hidden'}>${['D','S','T','Q','Q','S','S'].map((l,i)=>`<button type="button" data-w="${i}" aria-label="${SQ_WDL[i]}" aria-pressed="${m.wd.includes(i)}">${l}</button>`).join('')}</div>
+ <div class="sq-sec">Lembrete</div>
+ <label class="sq-sw">Lembrar desta missão<input type="checkbox" id="sf_ro" ${m.rem.on?'checked':''}></label>
+ <div id="sf_rw" ${m.rem.on?'':'hidden'}><label>Quando<select id="sf_rq"></select></label><label id="sf_rxl">Horário do lembrete<input id="sf_rx" type="time" value="${m.rem.x||''}"></label></div>
+ <div class="sq-jobf"><div class="sq-sec">Locais (opcional)</div><label>Onde começa<input id="sf_a" value="${esc(m.a)}" placeholder="Endereço ou lugar"></label><label>Onde termina<input id="sf_b" value="${esc(m.b)}" placeholder="Endereço ou lugar"></label></div>
+ <div class="sq-sec">Descrição</div><label><textarea id="sf_ds" placeholder="Detalhes, observações...">${esc(m.ds)}</textarea></label>
+ </div>`;
+ document.body.appendChild(d);
+ const $=s=>d.querySelector(s),f=$('.sq-form'),er=t=>{$('#sf_er').textContent=t;$('#sf_er').hidden=false;f.scrollTo(0,0)};
+ // opções do lembrete: "na hora / antes" só com horário
+ const opts=()=>{const hasT=!!$('#sf_t').value,cur=$('#sf_rq').value||m.rem.q,o=(hasT?[['0','Na hora'],['15','15 min antes'],['30','30 min antes'],['60','1 h antes']]:[]).concat([['x','Horário escolhido']]);
+  $('#sf_rq').innerHTML=o.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('#sf_rq').value=o.some(x=>x[0]===cur)?cur:'x';$('#sf_rxl').hidden=$('#sf_rq').value!=='x'};
+ opts();$('#sf_t').addEventListener('input',opts);$('#sf_rq').addEventListener('change',opts);
+ $('#sf_ro').addEventListener('change',e=>{$('#sf_rw').hidden=!e.target.checked});
+ d.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{m.k=b.dataset.kind;f.dataset.k=m.k;d.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ d.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{m.rep=b.dataset.r;d.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sf_wd').hidden=m.rep!=='week';
+  if(m.rep==='week'&&!m.wd.length){const i=sqDow($('#sf_d').value||today());m.wd=[i];$(`[data-w="${i}"]`).setAttribute('aria-pressed','true')}});
+ d.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;m.wd=m.wd.includes(i)?m.wd.filter(x=>x!==i):m.wd.concat(i);b.setAttribute('aria-pressed',m.wd.includes(i))});
+ $('#sf_no').onclick=()=>d.remove();
+ $('#sf_ok').onclick=()=>{
+  const n=$('#sf_n').value.trim();if(!n)return er('Dê um nome pra missão.');
+  let dd=$('#sf_d').value,tt=$('#sf_t').value;const rep=m.rep;
+  if(rep!=='none'&&!dd)dd=today(); // repetida sempre tem data
+  const ro=$('#sf_ro').checked,rq=$('#sf_rq').value,rx=$('#sf_rx').value;
+  if(ro&&!dd)return er('Pra ter lembrete, escolha a data da missão.');
+  if(ro&&rq==='x'&&!rx)return er('Escolha o horário do lembrete.');
+  let wd=rep==='week'?m.wd.slice().sort():[];if(rep==='week'&&!wd.length)wd=[sqDow(dd)];
+  // repetição semanal: a data atual tem que cair num dos dias marcados
+  if(rep==='week'&&!wd.includes(sqDow(dd)))dd=sqNext({rep:'week',wd},sfAdd(dd,-1));
+  const o={k:m.k,n,d:dd,t:tt,rep,wd,rem:{on:ro,q:rq,x:rq==='x'?rx:''},ds:$('#sf_ds').value.trim(),
+   v:m.k==='job'?Math.max(0,num($('#sf_v').value,0)):0,cli:m.k==='job'?$('#sf_c').value.trim():'',a:m.k==='job'?$('#sf_a').value.trim():'',b:m.k==='job'?$('#sf_b').value.trim():''};
+  if(ed)Object.assign(ed,o);else S.sq.m.push({id:uid(),c:sqNow(),...o});
+  save();d.remove();sqR();
+ };
+ if(!ed)$('#sf_n').focus();
+}
+
+/* ---- Calendário do iPhone (.ics com alarme e repetição) ---- */
+function sqICS(m){
+ const e=s=>String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'),
+  dc=d=>d.replace(/-/g,''),dt=(d,t)=>dc(d)+'T'+t.replace(':','')+'00',
+  u=new Date(),stamp=u.getUTCFullYear()+sqP(u.getUTCMonth()+1)+sqP(u.getUTCDate())+'T'+sqP(u.getUTCHours())+sqP(u.getUTCMinutes())+sqP(u.getUTCSeconds())+'Z',
+  BY=['SU','MO','TU','WE','TH','FR','SA'];
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zyra//Side Quest//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+m.id+'@zyra-sidequest','DTSTAMP:'+stamp];
+ if(m.t){const[ed,et]=sqMove(m.d,m.t,30);L.push('DTSTART:'+dt(m.d,m.t),'DTEND:'+dt(ed,et))}
+ else L.push('DTSTART;VALUE=DATE:'+dc(m.d),'DTEND;VALUE=DATE:'+dc(sfAdd(m.d,1)));
+ L.push('SUMMARY:'+e(m.n));
+ const desc=[m.k==='job'&&+m.v?'Valor: '+brl(m.v):'',m.cli?'Cliente: '+m.cli:'',m.a?'Começa: '+m.a:'',m.b?'Termina: '+m.b:'',m.ds].filter(Boolean).join('\n');
+ if(desc)L.push('DESCRIPTION:'+e(desc));
+ if(m.a||m.b)L.push('LOCATION:'+e(m.a||m.b));
+ if(m.rep==='day')L.push('RRULE:FREQ=DAILY');
+ if(m.rep==='week')L.push('RRULE:FREQ=WEEKLY;BYDAY='+(m.wd&&m.wd.length?m.wd:[sqDow(m.d)]).slice().sort().map(i=>BY[i]).join(','));
+ const at=sqRemAt(m);
+ if(at){const st=m.t?sfD(m.d).setHours(+m.t.slice(0,2),+m.t.slice(3)):sfD(m.d).getTime(),ra=sfD(at.slice(0,10)).setHours(+at.slice(11,13),+at.slice(14)),mi=Math.round((st-ra)/6e4);
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(m.n),'TRIGGER:'+(mi>=0?'-PT'+mi+'M':'PT'+(-mi)+'M'),'END:VALARM')}
+ L.push('END:VEVENT','END:VCALENDAR');
+ // linhas longas são dobradas (padrão do formato)
+ return L.map(l=>{let o='';while(l.length>73){o+=l.slice(0,73)+'\r\n ';l=l.slice(73)}return o+l}).join('\r\n')+'\r\n';
+}
+function sqCal(id){
+ const m=S.sq.m.find(x=>x.id===id);if(!m||!m.d)return;
+ const name=(m.n.normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-').toLowerCase()||'missao')+'.ics',
+  file=new File([sqICS(m)],name,{type:'text/calendar'}),url=URL.createObjectURL(file),canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+ const d=sqSheet(`<h3>Adicionar ao Calendário</h3><p class="mu" style="margin:0 0 6px">No iPhone, toque em "Adicionar" na tela do Calendário que vai abrir.</p><button class="g" id="sq_co">Abrir no Calendário</button>${canShare?'<button class="g" id="sq_cs">Compartilhar arquivo… <span class="mu">(se o primeiro não abrir)</span></button>':''}`);
+ d.querySelector('#sq_co').onclick=()=>{const w=window.open(url,'_blank');if(!w)location.assign(url);d.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+ if(canShare)d.querySelector('#sq_cs').onclick=()=>{navigator.share({files:[file],title:m.n}).catch(()=>{});d.remove()};
+}
+
+/* ---- tela inicial do celular: cartão e bolinha com dados reais ---- */
+function sqPhone(){
+ const sub=document.getElementById('zp-sq'),nx=document.getElementById('zp-sqn'),bd=document.getElementById('zp-badge');if(!sub)return;
+ const hoje=sqToday(),n=hoje.length,late=hoje.filter(sqLate).length;
+ sub.textContent=n?`${n} ${n===1?'missão pendente':'missões pendentes'}`:'Nenhuma missão pendente';
+ let t='';const p=hoje[0];
+ if(p)t=(sqLate(p)?(late>1?late+' atrasadas: ':'Atrasada: '):'Próxima: ')+p.n+(p.t&&!sqLate(p)?' · '+p.t:'');
+ else{const tom=S.sq.m.filter(m=>m.d===sfAdd(today(),1)).sort(sqOrd)[0];if(tom)t='Amanhã: '+tom.n+(tom.t?' · '+tom.t:'')}
+ nx.textContent=t;nx.hidden=!t;bd.hidden=!n;
+}
+sqPhone();
+// A cada minuto: atualiza atrasos e o cartão da tela inicial (sem mexer se tiver janela aberta)
+setInterval(()=>{const zp=document.getElementById('zp');if(document.body.dataset.app==='sq'&&zp&&zp.hidden&&!document.querySelector('.ov,.sq-win'))sqR();else sqPhone()},60000);
 </script>
 <script>
 /* ===== Zyra Phone: tela inicial ===== */
@@ -666,11 +986,12 @@ tab='s';open=null;R();
   last=k;cur=k;try{localStorage.setItem(LK,k)}catch(e){}
   ph.querySelectorAll('.zp-app').forEach(b=>b.classList.remove('pressed'));
   showPill(k,false);
-  if(k==='fit'){ph.hidden=true;lock(false);if(window.sfEnter)sfEnter();R();tick();scrollTo(0,0);return} // abre o Smart Fat
+  if(k==='fit'){ph.hidden=true;lock(false);document.body.dataset.app='fit';if(window.sfEnter)sfEnter();R();tick();scrollTo(0,0);return} // abre o Smart Fat
+  if(k==='quest'&&window.sqEnter){ph.hidden=true;lock(false);sqEnter();scrollTo(0,0);return} // abre o Side Quest
   sc.style.background=APPS[k].c;sc.style.color=APPS[k].i;
   $('zps-name').textContent=APPS[k].n;sc.hidden=false;
  }
- window.zpHome=()=>{sc.hidden=true;ph.hidden=false;lock(true);clock();cur='home';if(pend)apply()};
+ window.zpHome=()=>{sc.hidden=true;ph.hidden=false;lock(true);clock();cur='home';if(window.sqPhone)sqPhone();if(pend)apply()};
  $('zps-back').addEventListener('click',()=>{sc.hidden=true;cur='home';if(pend)apply()});
 
  /* ===== Atualização automática =====
